@@ -1,2 +1,9 @@
 root  # always the latest ROOT from PyPI, no version pin
-# TODO: the other dependencies
+numpy
+pandas
+uproot>=5.7
+awkward
+xxhash
+# CPU build of PyTorch: the benchmark only moves batches, nothing runs on a GPU
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
