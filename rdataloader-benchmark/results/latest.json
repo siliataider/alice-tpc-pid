@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-14",
-  "root_version": "6.42.00",
+  "date": "2026-12-17",
+  "root_version": "6.42.02",
   "machine": "11th Gen Intel(R) Core(TM) i5-11500 @ 2.70GHz, 12 cores, 31 GB RAM",
-  "summary": "10 epochs: 4.79 s with RDataLoader vs 2.68 s with uproot; later epochs 0.05 s vs 0.05 s",
+  "summary": "10 epochs: 4.74 s with RDataLoader vs 2.20 s with uproot; later epochs 0.04 s vs 0.05 s",
   "table": {
     "columns": [
       "loader",
@@ -15,19 +15,19 @@
     "rows": [
       [
         "uproot (in memory)",
-        2.16,
-        0.06,
+        1.73,
         0.05,
-        2.68,
-        "0.78 GB"
+        0.05,
+        2.2,
+        "0.79 GB"
       ],
       [
         "RDataLoader eager",
-        0.54,
-        3.84,
-        0.05,
-        4.79,
-        "0.97 GB"
+        0.51,
+        3.88,
+        0.04,
+        4.74,
+        "0.98 GB"
       ]
     ]
   }

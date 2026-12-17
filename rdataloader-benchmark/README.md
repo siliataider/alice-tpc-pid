@@ -50,16 +50,16 @@ writes the numbers to `rdataloader-benchmark/results/latest.json`. To run a sing
 
 ## Results
 
-Run on 2026-12-14 with ROOT 6.42.00 (`pip install root`), Python 3.13, CPU only, 11th Gen Intel Core
+Run on 2026-12-17 with ROOT 6.42.02 (`pip install root`), Python 3.13, CPU only, 11th Gen Intel Core
 i5-11500 (12 cores, 31 GB RAM):
 
 | Loader | Setup [s] | Epoch 1 [s] | Later epochs [s] | Total, 10 epochs [s] | Peak RSS |
 |---|---|---|---|---|---|
-| uproot (in memory) | 2.16 | 0.06 | 0.05 | 2.68 | 0.78 GB |
-| RDataLoader eager | 0.54 | 3.84 | 0.05 | 4.79 | 0.97 GB |
+| uproot (in memory) | 1.73 | 0.05 | 0.05 | 2.20 | 0.79 GB |
+| RDataLoader eager | 0.51 | 3.88 | 0.04 | 4.74 | 0.98 GB |
 
-After the first epoch, an epoch takes the same 0.05 s with both loaders. The difference is the initial
-read of the TTree: 2.2 s with uproot (setup), 4.4 s with RDataLoader (setup plus epoch 1).
+After the first epoch, an epoch takes 0.04–0.05 s with both loaders. The difference is the initial
+read of the TTree: 1.7 s with uproot (setup), 4.4 s with RDataLoader (setup plus epoch 1).
 
 `import ROOT` with the pip wheel prints a warning that the distribution is in alpha stage, and
 `ERROR in cling::CIFactory::createCI(): cannot extract standard library include paths!`. Neither affects
